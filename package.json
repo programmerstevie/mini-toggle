@@ -1,0 +1,26 @@
+{
+  "name": "mini-toggl",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && cross-env VITE_DEV=1 electron .\"",
+    "build": "vite build",
+    "start": "vite build && electron .",
+    "rebuild": "electron-rebuild -f -w better-sqlite3"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0",
+    "electron": "^45.7.0",
+    "svelte": "^5.60.2",
+    "vite": "^8.4.2",
+    "wait-on": "^9.5.1"
+  }
+}
