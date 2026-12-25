@@ -3,11 +3,12 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
+const dbPath = path.join(app.getPath('userData'), 'mini-toggl.db');
+
 // Toggl export only has project IDs. Rename these to real project names.
 const PROJECTS = { 5206072: 'Project 5206072' };
 
 const file = process.argv[2];
-const dbPath = path.join(os.homedir(), 'Library/Application Support/mini-toggl/mini-toggl.db');
 const rows = JSON.parse(fs.readFileSync(file, 'utf8'));
 
 const db = new Database(dbPath);
